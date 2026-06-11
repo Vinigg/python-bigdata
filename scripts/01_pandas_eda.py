@@ -21,9 +21,9 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from scipy import stats
 
-# ============================================================================
+
 # CONFIGURAÇÕES
-# ============================================================================
+
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_DIR = os.path.join(BASE_DIR, "data", "raw")
@@ -63,9 +63,8 @@ COLS_USAR = COLS_GEO + COLS_INFRA
 # Mapeamento TP_DEPENDENCIA
 MAP_DEPENDENCIA = {1: "Federal", 2: "Estadual", 3: "Municipal", 4: "Privada"}
 
-# ============================================================================
+
 # ETAPA 1: LEITURA DO CENSO ESCOLAR
-# ============================================================================
 
 print("=" * 60)
 print("ETAPA 1: Leitura do Censo Escolar 2023")
@@ -83,9 +82,8 @@ print(f"  Linhas: {len(df_censo):,}")
 print(f"  Colunas: {len(df_censo.columns)}")
 print(f"  Memória: {df_censo.memory_usage(deep=True).sum() / 1e6:.1f} MB")
 
-# ============================================================================
+
 # ETAPA 2: LIMPEZA DO CENSO ESCOLAR
-# ============================================================================
 
 print("\n" + "=" * 60)
 print("ETAPA 2: Limpeza do Censo Escolar")
@@ -110,9 +108,8 @@ print(f"  Nulos em colunas de infraestrutura (após limpeza): {nulos.sum()}")
 print(f"  Escolas por dependência:")
 print(df_censo["DEPENDENCIA"].value_counts().to_string())
 
-# ============================================================================
+
 # ETAPA 3: LEITURA E LIMPEZA DO IDEB
-# ============================================================================
 
 print("\n" + "=" * 60)
 print("ETAPA 3: Leitura do IDEB 2023")
@@ -154,9 +151,8 @@ df_ideb_af = ler_ideb(IDEB_AF_PATH, "Anos Finais")
 df_ideb = pd.concat([df_ideb_ai, df_ideb_af], ignore_index=True)
 print(f"  Total IDEB (ambas etapas): {len(df_ideb):,} linhas")
 
-# ============================================================================
+
 # ETAPA 4: AGREGAÇÃO DO CENSO POR MUNICÍPIO
-# ============================================================================
 
 print("\n" + "=" * 60)
 print("ETAPA 4: Agregação do Censo por município")
@@ -180,9 +176,8 @@ agg_infra["indice_infra"] = agg_infra[
     ["pct_internet", "pct_laboratorio_informatica", "pct_biblioteca", "pct_quadra_esportes"]
 ].mean(axis=1).round(2)
 
-# ============================================================================
+
 # ETAPA 5: MERGE CENSO × IDEB
-# ============================================================================
 
 print("\n" + "=" * 60)
 print("ETAPA 5: Cruzamento Censo × IDEB")
@@ -215,9 +210,8 @@ print(f"  Municípios após merge: {len(df_merged):,}")
 print(f"  Municípios com IDEB anos iniciais: {df_merged['IDEB_ANOS_INICIAIS'].notna().sum():,}")
 print(f"  Municípios com IDEB anos finais: {df_merged['IDEB_ANOS_FINAIS'].notna().sum():,}")
 
-# ============================================================================
+
 # ETAPA 6: ANÁLISE EXPLORATÓRIA
-# ============================================================================
 
 print("\n" + "=" * 60)
 print("ETAPA 6: Análise Exploratória")
@@ -291,9 +285,8 @@ print(f"  Municípios com infra <= Q1 ({q25_infra:.1f}%) E IDEB >= Q3 ({q75_ideb
 if len(outliers) > 0:
     print(outliers[["NO_MUNICIPIO", "SG_UF", "indice_infra", "IDEB_ANOS_INICIAIS"]].head(10).to_string(index=False))
 
-# ============================================================================
-# ETAPA 7: EXPORTAÇÃO DOS DADOS TRATADOS
-# ============================================================================
+
+# EXPORTAÇÃO DOS DADOS TRATADOS
 
 print("\n" + "=" * 60)
 print("ETAPA 7: Exportação para data/processed/")
@@ -323,9 +316,8 @@ if len(outliers) > 0:
     outliers.to_csv(out_outliers, index=False, encoding="utf-8-sig")
     print(f"  Salvo: {out_outliers} ({len(outliers)} linhas)")
 
-# ============================================================================
+
 # ETAPA 8: VISUALIZAÇÕES EXPLORATÓRIAS (salvas em data/processed/)
-# ============================================================================
 
 print("\n" + "=" * 60)
 print("ETAPA 8: Gerando visualizações")
